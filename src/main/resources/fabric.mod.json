@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "thelionking",
+  "version": "${version}",
+  "name": "TheLionKing",
+  "description": "TheLionKing: gemeinsames Hub-Menü für HugoAH Sell, StunSlam, Vault Loot Selector, TotemGuard und eigene Mods (Sell-Makro, Crosshair, HUD, Minispiele, Adventskalender).",
+  "environment": "client",
+  "mixins": [
+    "thelionking.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      "de.hugosmp.hub.HubClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/hugoahsell.jar"
+    },
+    {
+      "file": "META-INF/jars/stunslam.jar"
+    },
+    {
+      "file": "META-INF/jars/hugosmpvault.jar"
+    },
+    {
+      "file": "META-INF/jars/totemguard.jar"
+    }
+  ]
+}

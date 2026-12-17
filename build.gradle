@@ -1,0 +1,21 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT'
+}
+version = project.mod_version
+group = 'de.hugosmp'
+base { archivesName = 'thelionking' }
+repositories {
+    maven { url = 'https://maven.isxander.dev/releases' }   // YACL
+    maven { url = 'https://maven.wispforest.io/releases' }  // owo-lib
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Die vier Original-Mods liegen als fertige Jars in src/main/resources/META-INF/jars/
+    // und werden über "jars" in fabric.mod.json eingebettet (Jar-in-Jar).
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand 'version': project.version } }
